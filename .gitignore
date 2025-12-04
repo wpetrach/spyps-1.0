@@ -1,0 +1,6 @@
+spyps/node_modules
+spyps-app/node_modules
+npm-debug.log
+yarn-error.log
+*.log
+.DS_Store
