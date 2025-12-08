@@ -17,7 +17,45 @@ function readLandingMarkup() {
   }
 }
 
-const landingPage = readLandingMarkup();
+function getAppBaseUrl() {
+  if (process.env.SPYPS_APP_URL) {
+    return process.env.SPYPS_APP_URL;
+  }
+
+  if (process.env.SPYPS_APP_PORT) {
+    return `http://localhost:${process.env.SPYPS_APP_PORT}`;
+  }
+
+  return "/app";
+}
+
+function getAppUrl(pathSuffix = "") {
+  const base = getAppBaseUrl();
+  if (!pathSuffix) {
+    return base;
+  }
+
+  const normalizedBase = base.endsWith("/") ? base.slice(0, -1) : base;
+  const normalizedPath = pathSuffix.startsWith("/") ? pathSuffix : `/${pathSuffix}`;
+
+  return `${normalizedBase}${normalizedPath}`;
+}
+
+function injectAppLinks(html) {
+  // Frontoffice/Client führen auf die Client-Ansicht, Backoffice/Agent auf die Agent-Ansicht.
+  const replacements = {
+    "__APP_BASE_URL__": getAppUrl(),
+    "__APP_CLIENT_URL__": getAppUrl("/client"),
+    "__APP_AGENT_URL__": getAppUrl("/agent")
+  };
+
+  return Object.entries(replacements).reduce(
+    (output, [token, value]) => output.split(token).join(value),
+    html
+  );
+}
+
+const landingPage = injectAppLinks(readLandingMarkup());
 const landingEtag = `"${createHash("sha1").update(landingPage).digest("hex")}"`;
 
 const securityHeaders = {

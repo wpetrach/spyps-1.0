@@ -8,12 +8,33 @@ const app = express();
 const serverStartedAt = Date.now();
 
 const appMarkupPath = path.join(__dirname, "app.html");
-let appMarkup = "<!doctype html><body><h1>SPYPS App nicht verfügbar</h1></body></html>";
+let appMarkupTemplate = "<!doctype html><body><h1>SPYPS App nicht verfügbar</h1></body></html>";
 
 try {
-  appMarkup = fs.readFileSync(appMarkupPath, "utf8");
+  appMarkupTemplate = fs.readFileSync(appMarkupPath, "utf8");
 } catch (error) {
   console.error("App-Markup konnte nicht geladen werden:", error);
+}
+
+const viewLabels = {
+  default: "Dashboard",
+  client: "Client / Frontoffice",
+  agent: "Agent / Backoffice"
+};
+const renderedMarkupCache = new Map();
+
+function renderAppMarkup(view = "default") {
+  if (renderedMarkupCache.has(view)) {
+    return renderedMarkupCache.get(view);
+  }
+
+  const label = viewLabels[view] ?? viewLabels.default;
+  const html = appMarkupTemplate
+    .split("__APP_VIEW__").join(view)
+    .split("__APP_VIEW_LABEL__").join(label);
+
+  renderedMarkupCache.set(view, html);
+  return html;
 }
 
 app.disable("x-powered-by");
@@ -47,12 +68,20 @@ app.get("/health", (_req, res) => {
   res.send(payload);
 });
 
-app.get("/", (_req, res) => {
-  res.set({
-    "Cache-Control": "no-store, max-age=0",
-    "Content-Type": "text/html; charset=utf-8"
+const viewRoutes = {
+  "/": "default",
+  "/client": "client",
+  "/agent": "agent"
+};
+
+Object.entries(viewRoutes).forEach(([route, view]) => {
+  app.get(route, (_req, res) => {
+    res.set({
+      "Cache-Control": "no-store, max-age=0",
+      "Content-Type": "text/html; charset=utf-8"
+    });
+    res.send(renderAppMarkup(view));
   });
-  res.send(appMarkup);
 });
 
 app.listen(PORT, () => {

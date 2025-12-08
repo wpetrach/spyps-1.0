@@ -38,6 +38,19 @@
       color:#8ea4ff;
       margin-bottom:10px;
     }
+    .badge-mode {
+      color:#f8fafc;
+      background:rgba(56,189,248,0.12);
+      border-radius:999px;
+      padding:4px 12px;
+      font-size:11px;
+      letter-spacing:.08em;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      margin-bottom:12px;
+      border:1px solid rgba(148,163,255,0.35);
+    }
     h1 {
       font-size:26px;
       line-height:1.25;
@@ -190,10 +203,11 @@
     }
   </style>
 </head>
-<body>
+<body data-app-view="__APP_VIEW__">
   <main class="shell">
     <section>
       <div class="badge">SPYPS APP · BETA</div>
+      <div class="badge-mode">Modus: <strong>__APP_VIEW_LABEL__</strong></div>
       <h1>Dein SPYPS&nbsp;Dashboard ist bereit 🚀</h1>
       <p class="subtitle">
         Hier steuerst du deine Agenten, Automatisierungen und Experimente – alles auf einem
