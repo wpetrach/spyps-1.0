@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "title": "SPYPS – Alles prüfen. Überall.",
+    "description": "KI-gestützte Inspektionen weltweit. Beschreibe, was geprüft werden soll. Ein lokaler Agent verifiziert es. Erhalte Fotos, Video und Bericht."
+  },
+  "header": {
+    "logo": "SPYPS",
+    "login": "Einloggen",
+    "startInspection": "Prüfung starten"
+  },
+  "home": {
+    "availability": "Weltweit verfügbar. Agenten-Verfügbarkeit hängt vom Standort ab.",
+    "hero": {
+      "title": "Lokale Inspektionen durch echte Menschen — überall.",
+      "subtitle": "Muss etwas in einer anderen Stadt oder einem anderen Land geprüft werden, bevor du kaufst, mietest oder Geld überweist? Erstelle einen Prüfauftrag und erhalte Fotos, Videos und einen klaren Bericht von einem lokalen Agenten."
+    },
+    "inspection": {
+      "label": "Was soll geprüft werden?",
+      "placeholder": "Beschreibe, was geprüft werden soll…",
+      "pasteLink": "Link einfügen",
+      "addLocation": "Standort hinzufügen",
+      "photosLater": "Fotos später",
+      "submit": "Prüfauftrag erstellen"
+    },
+    "features": {
+      "onSite": "Vor-Ort-Inspektion",
+      "photosVideo": "Fotos & Video",
+      "clearReport": "Klarer Bericht",
+      "contactProtected": "Kontaktdaten geschützt",
+      "international": "Für internationale Käufer"
+    },
+    "categories": {
+      "vehicles": "Fahrzeuge",
+      "property": "Immobilien",
+      "products": "Produkte",
+      "machinery": "Maschinen",
+      "sellerCheck": "Verkäufer-Check",
+      "documents": "Dokumente",
+      "onSiteCheck": "Vor-Ort-Prüfung",
+      "more": "Mehr"
+    },
+    "howItWorks": {
+      "title": "So funktioniert es",
+      "step1": {
+        "title": "Du beschreibst",
+        "body": "Sag uns, was geprüft werden soll."
+      },
+      "step2": {
+        "title": "SPYPS strukturiert",
+        "body": "Deine Anfrage wird zu einem klaren Prüfbriefing."
+      },
+      "step3": {
+        "title": "Lokaler Agent prüft",
+        "body": "Ein Agent dokumentiert die Inspektion mit Fotos, Video und Notizen."
+      },
+      "step4": {
+        "title": "Du erhältst den Bericht",
+        "body": "Eine klare Grundlage für deine Entscheidung."
+      }
+    },
+    "agents": {
+      "title": "Verdiene Geld mit Inspektionen in deiner Nähe",
+      "body": "Durchsuche offene Anfragen weltweit, bewirb dich auf passende Jobs und führe Vor-Ort-Inspektionen durch.",
+      "cta": "Agent werden"
+    }
+  },
+  "login": {
+    "title": "Einloggen",
+    "subtitle": "Melde dich mit deinem selbst gewählten Benutzernamen und Passwort an.",
+    "username": "Benutzername",
+    "password": "Passwort",
+    "submit": "Einloggen",
+    "noAccount": "Noch kein Konto? Erstelle zuerst einen Prüfauftrag. Beim Veröffentlichen kannst du Benutzername und Passwort frei wählen.",
+    "startInspection": "Prüfung starten"
+  },
+  "errors": {
+    "notFound": "Seite nicht gefunden",
+    "notFoundBody": "Die gesuchte Seite existiert nicht.",
+    "backHome": "Zur Startseite"
+  },
+  "languageSwitcher": {
+    "label": "Sprache",
+    "en": "English",
+    "de": "Deutsch",
+    "es": "Español",
+    "fr": "Français",
+    "zh": "中文",
+    "ru": "Русский",
+    "pt": "Português"
+  },
+  "footer": {
+    "tagline": "Alles prüfen. Überall.",
+    "rights": "Alle Rechte vorbehalten."
+  }
+}

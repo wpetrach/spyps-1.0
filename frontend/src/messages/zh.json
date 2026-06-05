@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "title": "SPYPS – 随时随地，查验一切。",
+    "description": "全球 AI 辅助查验服务。描述需要查验的内容，本地代理实地核实，获取照片、视频和报告。"
+  },
+  "header": {
+    "logo": "SPYPS",
+    "login": "登录",
+    "startInspection": "开始查验"
+  },
+  "home": {
+    "availability": "全球可用。代理可用性取决于所在地区。",
+    "hero": {
+      "title": "真人本地查验 — 无处不在。",
+      "subtitle": "在购买、租赁或汇款之前，需要在其他城市或国家查验某物？创建查验请求，由本地代理提供照片、视频和清晰报告。"
+    },
+    "inspection": {
+      "label": "需要查验什么？",
+      "placeholder": "描述需要查验的内容…",
+      "pasteLink": "粘贴链接",
+      "addLocation": "添加位置",
+      "photosLater": "稍后添加照片",
+      "submit": "创建查验请求"
+    },
+    "features": {
+      "onSite": "现场查验",
+      "photosVideo": "照片与视频",
+      "clearReport": "清晰报告",
+      "contactProtected": "联系方式受保护",
+      "international": "面向国际买家"
+    },
+    "categories": {
+      "vehicles": "车辆",
+      "property": "房产",
+      "products": "产品",
+      "machinery": "机械设备",
+      "sellerCheck": "卖家核查",
+      "documents": "文件",
+      "onSiteCheck": "现场检查",
+      "more": "更多"
+    },
+    "howItWorks": {
+      "title": "工作流程",
+      "step1": {
+        "title": "您描述需求",
+        "body": "告诉我们需要查验什么。"
+      },
+      "step2": {
+        "title": "SPYPS 结构化",
+        "body": "您的请求将转化为清晰的查验简报。"
+      },
+      "step3": {
+        "title": "本地代理查验",
+        "body": "代理通过照片、视频和备注记录查验过程。"
+      },
+      "step4": {
+        "title": "您收到报告",
+        "body": "为决策提供清晰依据。"
+      }
+    },
+    "agents": {
+      "title": "在附近通过查验赚取收入",
+      "body": "浏览全球开放请求，申请匹配的工作，提供现场查验服务。",
+      "cta": "成为代理"
+    }
+  },
+  "login": {
+    "title": "登录",
+    "subtitle": "使用您选择的用户名和密码登录。",
+    "username": "用户名",
+    "password": "密码",
+    "submit": "登录",
+    "noAccount": "还没有账户？请先创建查验请求。发布时可自由选择用户名和密码。",
+    "startInspection": "开始查验"
+  },
+  "errors": {
+    "notFound": "页面未找到",
+    "notFoundBody": "您访问的页面不存在。",
+    "backHome": "返回首页"
+  },
+  "languageSwitcher": {
+    "label": "语言",
+    "en": "English",
+    "de": "Deutsch",
+    "es": "Español",
+    "fr": "Français",
+    "zh": "中文",
+    "ru": "Русский",
+    "pt": "Português"
+  },
+  "footer": {
+    "tagline": "随时随地，查验一切。",
+    "rights": "版权所有。"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "title": "SPYPS – Vérifiez tout. Partout.",
+    "description": "Inspections assistées par IA dans le monde entier. Décrivez ce qu'il faut vérifier. Un agent local le contrôle. Recevez photos, vidéo et rapport."
+  },
+  "header": {
+    "logo": "SPYPS",
+    "login": "Se connecter",
+    "startInspection": "Lancer une inspection"
+  },
+  "home": {
+    "availability": "Disponible dans le monde entier. La disponibilité des agents dépend de la localisation.",
+    "hero": {
+      "title": "Inspections locales par de vraies personnes — partout.",
+      "subtitle": "Besoin de faire vérifier quelque chose dans une autre ville ou un autre pays avant d'acheter, louer ou envoyer de l'argent ? Créez une demande d'inspection et recevez photos, vidéos et un rapport clair d'un agent local."
+    },
+    "inspection": {
+      "label": "Que faut-il inspecter ?",
+      "placeholder": "Décrivez ce qui doit être vérifié…",
+      "pasteLink": "Coller un lien",
+      "addLocation": "Ajouter un lieu",
+      "photosLater": "Photos plus tard",
+      "submit": "Créer une demande d'inspection"
+    },
+    "features": {
+      "onSite": "Inspection sur place",
+      "photosVideo": "Photos et vidéo",
+      "clearReport": "Rapport clair",
+      "contactProtected": "Coordonnées protégées",
+      "international": "Pour les acheteurs internationaux"
+    },
+    "categories": {
+      "vehicles": "Véhicules",
+      "property": "Immobilier",
+      "products": "Produits",
+      "machinery": "Machines",
+      "sellerCheck": "Vérification du vendeur",
+      "documents": "Documents",
+      "onSiteCheck": "Contrôle sur place",
+      "more": "Plus"
+    },
+    "howItWorks": {
+      "title": "Comment ça marche",
+      "step1": {
+        "title": "Vous décrivez",
+        "body": "Dites-nous ce qui doit être vérifié."
+      },
+      "step2": {
+        "title": "SPYPS structure",
+        "body": "Votre demande devient un brief d'inspection clair."
+      },
+      "step3": {
+        "title": "Agent local inspecte",
+        "body": "Un agent documente l'inspection avec photos, vidéo et notes."
+      },
+      "step4": {
+        "title": "Vous recevez le rapport",
+        "body": "Une base claire pour votre décision."
+      }
+    },
+    "agents": {
+      "title": "Gagnez de l'argent avec des inspections près de chez vous",
+      "body": "Parcourez les demandes ouvertes dans le monde entier, postulez aux missions correspondantes et réalisez des inspections sur place.",
+      "cta": "Devenir agent"
+    }
+  },
+  "login": {
+    "title": "Se connecter",
+    "subtitle": "Connectez-vous avec le nom d'utilisateur et le mot de passe de votre choix.",
+    "username": "Nom d'utilisateur",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "noAccount": "Pas encore de compte ? Créez d'abord une demande d'inspection. Lors de la publication, vous pouvez choisir librement votre nom d'utilisateur et mot de passe.",
+    "startInspection": "Lancer une inspection"
+  },
+  "errors": {
+    "notFound": "Page introuvable",
+    "notFoundBody": "La page que vous recherchez n'existe pas.",
+    "backHome": "Retour à l'accueil"
+  },
+  "languageSwitcher": {
+    "label": "Langue",
+    "en": "English",
+    "de": "Deutsch",
+    "es": "Español",
+    "fr": "Français",
+    "zh": "中文",
+    "ru": "Русский",
+    "pt": "Português"
+  },
+  "footer": {
+    "tagline": "Vérifiez tout. Partout.",
+    "rights": "Tous droits réservés."
+  }
+}
