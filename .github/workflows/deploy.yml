@@ -1,0 +1,32 @@
+name: Deploy to 178.105.117.52
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "Branch to deploy"
+        required: true
+        default: "cursor/spyps-7-sprachen-i18n-1da0"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          script: |
+            set -euo pipefail
+            APP_ROOT=/var/www/spyps-1.0
+            BRANCH="${{ github.event.inputs.branch }}"
+            if [[ -d "$APP_ROOT/.git" ]]; then
+              git -C "$APP_ROOT" fetch origin
+              git -C "$APP_ROOT" checkout "$BRANCH"
+              git -C "$APP_ROOT" pull origin "$BRANCH"
+            else
+              git clone --branch "$BRANCH" https://github.com/wpetrach/spyps-1.0.git "$APP_ROOT"
+            fi
+            sudo bash "$APP_ROOT/deploy/install-on-server.sh"
