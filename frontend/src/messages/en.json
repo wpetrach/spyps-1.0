@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "title": "SPYPS – Check anything. Anywhere.",
+    "description": "AI-powered inspections worldwide. Describe what to check. A local agent verifies it. Get photos, video and report."
+  },
+  "header": {
+    "logo": "SPYPS",
+    "login": "Log in",
+    "startInspection": "Start inspection"
+  },
+  "home": {
+    "availability": "Available globally. Agent availability depends on location.",
+    "hero": {
+      "title": "Local inspections by real people — anywhere.",
+      "subtitle": "Need something checked in another city or country before you buy, rent or send money? Create an inspection request and get photos, videos and a clear report from a local agent."
+    },
+    "inspection": {
+      "label": "What should be inspected?",
+      "placeholder": "Describe what needs to be checked…",
+      "pasteLink": "Paste link",
+      "addLocation": "Add location",
+      "photosLater": "Photos later",
+      "submit": "Create inspection request"
+    },
+    "features": {
+      "onSite": "On-site inspection",
+      "photosVideo": "Photos & video",
+      "clearReport": "Clear report",
+      "contactProtected": "Contact details protected",
+      "international": "For international buyers"
+    },
+    "categories": {
+      "vehicles": "Vehicles",
+      "property": "Property",
+      "products": "Products",
+      "machinery": "Machinery",
+      "sellerCheck": "Seller check",
+      "documents": "Documents",
+      "onSiteCheck": "On-site check",
+      "more": "More"
+    },
+    "howItWorks": {
+      "title": "How it works",
+      "step1": {
+        "title": "You describe",
+        "body": "Tell us what needs to be checked."
+      },
+      "step2": {
+        "title": "SPYPS structures",
+        "body": "Your request becomes a clear inspection brief."
+      },
+      "step3": {
+        "title": "Local agent inspects",
+        "body": "An agent documents the inspection with photos, video and notes."
+      },
+      "step4": {
+        "title": "You get the report",
+        "body": "A clear basis for your decision."
+      }
+    },
+    "agents": {
+      "title": "Earn money with inspections near you",
+      "body": "Browse open requests worldwide, apply to matching jobs, and deliver on-site inspections.",
+      "cta": "Become an agent"
+    }
+  },
+  "login": {
+    "title": "Log in",
+    "subtitle": "Sign in with your chosen username and password.",
+    "username": "Username",
+    "password": "Password",
+    "submit": "Log in",
+    "noAccount": "No account yet? Create an inspection request first. When publishing, you can choose your username and password freely.",
+    "startInspection": "Start inspection"
+  },
+  "errors": {
+    "notFound": "Page not found",
+    "notFoundBody": "The page you are looking for does not exist.",
+    "backHome": "Back to home"
+  },
+  "languageSwitcher": {
+    "label": "Language",
+    "en": "English",
+    "de": "Deutsch",
+    "es": "Español",
+    "fr": "Français",
+    "zh": "中文",
+    "ru": "Русский",
+    "pt": "Português"
+  },
+  "footer": {
+    "tagline": "Check anything. Anywhere.",
+    "rights": "All rights reserved."
+  }
+}

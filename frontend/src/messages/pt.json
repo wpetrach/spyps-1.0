@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "title": "SPYPS – Verifique qualquer coisa. Em qualquer lugar.",
+    "description": "Inspeções com IA em todo o mundo. Descreva o que verificar. Um agente local confirma. Receba fotos, vídeo e relatório."
+  },
+  "header": {
+    "logo": "SPYPS",
+    "login": "Entrar",
+    "startInspection": "Iniciar inspeção"
+  },
+  "home": {
+    "availability": "Disponível globalmente. A disponibilidade de agentes depende da localização.",
+    "hero": {
+      "title": "Inspeções locais por pessoas reais — em qualquer lugar.",
+      "subtitle": "Precisa verificar algo noutra cidade ou país antes de comprar, alugar ou enviar dinheiro? Crie um pedido de inspeção e receba fotos, vídeos e um relatório claro de um agente local."
+    },
+    "inspection": {
+      "label": "O que deve ser inspecionado?",
+      "placeholder": "Descreva o que precisa ser verificado…",
+      "pasteLink": "Colar link",
+      "addLocation": "Adicionar localização",
+      "photosLater": "Fotos depois",
+      "submit": "Criar pedido de inspeção"
+    },
+    "features": {
+      "onSite": "Inspeção no local",
+      "photosVideo": "Fotos e vídeo",
+      "clearReport": "Relatório claro",
+      "contactProtected": "Dados de contacto protegidos",
+      "international": "Para compradores internacionais"
+    },
+    "categories": {
+      "vehicles": "Veículos",
+      "property": "Imóveis",
+      "products": "Produtos",
+      "machinery": "Maquinaria",
+      "sellerCheck": "Verificação do vendedor",
+      "documents": "Documentos",
+      "onSiteCheck": "Verificação no local",
+      "more": "Mais"
+    },
+    "howItWorks": {
+      "title": "Como funciona",
+      "step1": {
+        "title": "Você descreve",
+        "body": "Diga-nos o que precisa ser verificado."
+      },
+      "step2": {
+        "title": "SPYPS estrutura",
+        "body": "O seu pedido torna-se um briefing de inspeção claro."
+      },
+      "step3": {
+        "title": "Agente local inspeciona",
+        "body": "Um agente documenta a inspeção com fotos, vídeo e notas."
+      },
+      "step4": {
+        "title": "Recebe o relatório",
+        "body": "Uma base clara para a sua decisão."
+      }
+    },
+    "agents": {
+      "title": "Ganhe dinheiro com inspeções perto de si",
+      "body": "Explore pedidos abertos em todo o mundo, candidate-se a trabalhos compatíveis e realize inspeções no local.",
+      "cta": "Tornar-se agente"
+    }
+  },
+  "login": {
+    "title": "Entrar",
+    "subtitle": "Inicie sessão com o nome de utilizador e palavra-passe escolhidos.",
+    "username": "Nome de utilizador",
+    "password": "Palavra-passe",
+    "submit": "Entrar",
+    "noAccount": "Ainda sem conta? Crie primeiro um pedido de inspeção. Ao publicar, pode escolher livremente o nome de utilizador e a palavra-passe.",
+    "startInspection": "Iniciar inspeção"
+  },
+  "errors": {
+    "notFound": "Página não encontrada",
+    "notFoundBody": "A página que procura não existe.",
+    "backHome": "Voltar ao início"
+  },
+  "languageSwitcher": {
+    "label": "Idioma",
+    "en": "English",
+    "de": "Deutsch",
+    "es": "Español",
+    "fr": "Français",
+    "zh": "中文",
+    "ru": "Русский",
+    "pt": "Português"
+  },
+  "footer": {
+    "tagline": "Verifique qualquer coisa. Em qualquer lugar.",
+    "rights": "Todos os direitos reservados."
+  }
+}
