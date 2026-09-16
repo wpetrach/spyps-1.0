@@ -1,0 +1,38 @@
+name: Renew SPYPS TLS certificate
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/renew-tls.yml"
+
+jobs:
+  renew:
+    name: Renew and verify TLS on production
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Renew certificate and reload nginx
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          script_stop: true
+          script: |
+            set -euo pipefail
+            command -v certbot
+            command -v nginx
+            test -r /etc/letsencrypt/live/spyps.com/fullchain.pem
+            certbot renew --non-interactive
+            nginx -t
+            systemctl reload nginx
+
+            echo "--- active certificate ---"
+            certbot certificates --cert-name spyps.com
+            echo "--- TLS verification (spyps.com) ---"
+            echo | openssl s_client -connect 127.0.0.1:443 -servername spyps.com 2>/dev/null | openssl x509 -noout -subject -dates -ext subjectAltName
+            echo "--- TLS verification (www.spyps.com) ---"
+            echo | openssl s_client -connect 127.0.0.1:443 -servername www.spyps.com 2>/dev/null | openssl x509 -noout -subject -dates -ext subjectAltName
