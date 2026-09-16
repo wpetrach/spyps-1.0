@@ -1,0 +1,30 @@
+name: Fix spyps.com live (SSL)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - cursor/fix-ssl-live-b39e
+
+jobs:
+  fix-live:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Renew SSL and verify services
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          script: |
+            set -euo pipefail
+            APP_ROOT=/var/www/spyps-1.0
+            if [[ -d "$APP_ROOT/.git" ]]; then
+              git -C "$APP_ROOT" fetch origin
+              git -C "$APP_ROOT" checkout cursor/fix-ssl-live-b39e || git -C "$APP_ROOT" pull origin main
+              git -C "$APP_ROOT" pull origin cursor/fix-ssl-live-b39e 2>/dev/null || true
+            else
+              git clone --branch cursor/fix-ssl-live-b39e https://github.com/wpetrach/spyps-1.0.git "$APP_ROOT" || \
+              git clone https://github.com/wpetrach/spyps-1.0.git "$APP_ROOT"
+            fi
+            sudo bash "$APP_ROOT/deploy/fix-live.sh"

@@ -96,6 +96,12 @@ ln -sf "${NGINX_DST}" /etc/nginx/sites-enabled/spyps.com
 nginx -t
 systemctl reload nginx
 
+# --- 5b. SSL erneuern falls abgelaufen ---
+if command -v certbot >/dev/null 2>&1; then
+  echo "==> SSL-Zertifikat prüfen…"
+  bash "${APP_ROOT}/deploy/fix-ssl.sh"
+fi
+
 # --- 6. Verifikation ---
 echo "==> Deployment-Verifikation…"
 DOMAIN="${DOMAIN}" bash "${APP_ROOT}/deploy/verify-deployment.sh"
