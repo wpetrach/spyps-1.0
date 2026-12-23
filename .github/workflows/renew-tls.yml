@@ -8,12 +8,29 @@ on:
     paths:
       - ".github/workflows/renew-tls.yml"
 
+concurrency:
+  group: spyps-production-tls
+  cancel-in-progress: false
+
 jobs:
   renew:
     name: Renew and verify TLS on production
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
+      - name: Check deployment credentials are configured
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          for name in DEPLOY_HOST DEPLOY_USER DEPLOY_SSH_KEY; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Required repository secret is missing: $name"
+              exit 1
+            fi
+          done
       - name: Renew certificate and reload nginx
         uses: appleboy/ssh-action@v1.2.0
         with:
@@ -23,16 +40,27 @@ jobs:
           script_stop: true
           script: |
             set -euo pipefail
-            command -v certbot
-            command -v nginx
-            test -r /etc/letsencrypt/live/spyps.com/fullchain.pem
-            certbot renew --non-interactive
-            nginx -t
-            systemctl reload nginx
+            admin=()
+            if [ "$(id -u)" -ne 0 ]; then
+              sudo -n true
+              admin=(sudo -n)
+            fi
+            "${admin[@]}" certbot certificates --cert-name spyps.com
+            "${admin[@]}" certbot renew --cert-name spyps.com --non-interactive
+            "${admin[@]}" nginx -t
+            "${admin[@]}" systemctl reload nginx
 
             echo "--- active certificate ---"
-            certbot certificates --cert-name spyps.com
-            echo "--- TLS verification (spyps.com) ---"
-            echo | openssl s_client -connect 127.0.0.1:443 -servername spyps.com 2>/dev/null | openssl x509 -noout -subject -dates -ext subjectAltName
-            echo "--- TLS verification (www.spyps.com) ---"
-            echo | openssl s_client -connect 127.0.0.1:443 -servername www.spyps.com 2>/dev/null | openssl x509 -noout -subject -dates -ext subjectAltName
+            "${admin[@]}" certbot certificates --cert-name spyps.com
+
+      - name: Verify public HTTPS and certificate trust
+        if: always()
+        run: |
+          set -euo pipefail
+          for host in spyps.com www.spyps.com; do
+            echo "--- $host ---"
+            timeout 25 openssl s_client -connect "$host:443" -servername "$host" -verify_hostname "$host" -verify_return_error </dev/null > /tmp/spyps-tls.pem
+            openssl x509 -in /tmp/spyps-tls.pem -noout -subject -issuer -dates -ext subjectAltName
+            openssl x509 -in /tmp/spyps-tls.pem -noout -checkend 0
+            curl --silent --show-error --output /dev/null --write-out "HTTP %{http_code}\n" --max-time 25 "https://$host/"
+          done
