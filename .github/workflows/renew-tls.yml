@@ -7,6 +7,10 @@ on:
       - main
     paths:
       - ".github/workflows/renew-tls.yml"
+      - "deploy/enable-tls-renewal.sh"
+
+permissions:
+  contents: read
 
 concurrency:
   group: spyps-production-tls
@@ -18,54 +22,38 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Check deployment credentials are configured
+      - name: Check deployment key is configured
         env:
-          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
-          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          if [[ -z "$DEPLOY_SSH_KEY" ]]; then
+            echo "::error::Required repository secret is missing: DEPLOY_SSH_KEY"
+            exit 1
+          fi
+
+      - name: Check out renewal script
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Test renewal, reload Docker nginx and enable the server timer
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST || '178.105.117.52' }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER || 'root' }}
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
         run: |
           set -euo pipefail
-          for name in DEPLOY_HOST DEPLOY_USER DEPLOY_SSH_KEY; do
-            if [[ -z "${!name}" ]]; then
-              echo "::error::Required repository secret is missing: $name"
-              exit 1
-            fi
-          done
-      - name: Test renewal, reload Docker nginx and enable the server timer
-        uses: appleboy/ssh-action@v1.2.0
-        with:
-          host: ${{ secrets.DEPLOY_HOST }}
-          username: ${{ secrets.DEPLOY_USER }}
-          key: ${{ secrets.DEPLOY_SSH_KEY }}
-          script: |
-            set -eu
-            admin() {
-              if [ "$(id -u)" = 0 ]; then
-                "$@"
-              else
-                sudo -n "$@"
-              fi
-            }
-
-            admin test -s /etc/letsencrypt/renewal/spyps.com.conf
-            admin docker exec spyps-nginx nginx -t
-            # Standalone renewal stops this proxy. Bring it back if a hook fails.
-            restore_proxy() {
-              if [ "$(admin docker inspect --format '{{.State.Running}}' spyps-nginx)" = false ]; then
-                admin docker start spyps-nginx
-              fi
-            }
-            trap restore_proxy EXIT
-
-            admin certbot renew --cert-name spyps.com --non-interactive --dry-run
-            admin docker exec spyps-nginx nginx -t
-            admin certbot renew --cert-name spyps.com --non-interactive
-            admin docker exec spyps-nginx nginx -s reload
-
-            admin systemctl enable --now certbot.timer
-            admin systemctl is-enabled --quiet certbot.timer
-            admin systemctl is-active --quiet certbot.timer
-            admin systemctl list-timers --all --no-pager certbot.timer
+          umask 077
+          ssh_dir=$(mktemp -d)
+          trap 'rm -rf -- "$ssh_dir"' EXIT
+          printf '%s\n' "$DEPLOY_SSH_KEY" | tr -d '\r' > "$ssh_dir/key"
+          unset DEPLOY_SSH_KEY
+          printf '%s\n' 'spyps-production ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHonapZ/KGjqUlFDvptwccoiDd4hun55rHgIozeRn3jG' > "$ssh_dir/known_hosts"
+          ssh -T -o BatchMode=yes -o ConnectTimeout=15 -o IdentitiesOnly=yes \
+            -o HostKeyAlias=spyps-production -o HostKeyAlgorithms=ssh-ed25519 \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$ssh_dir/known_hosts" \
+            -o GlobalKnownHostsFile=/dev/null -i "$ssh_dir/key" -l "$DEPLOY_USER" \
+            -- "$DEPLOY_HOST" sh -se < deploy/enable-tls-renewal.sh
 
       - name: Verify public HTTPS and certificate trust
         if: always()
@@ -76,5 +64,5 @@ jobs:
             timeout 25 openssl s_client -connect "$host:443" -servername "$host" -verify_hostname "$host" -verify_return_error </dev/null > /tmp/spyps-tls.pem
             openssl x509 -in /tmp/spyps-tls.pem -noout -subject -issuer -dates -ext subjectAltName
             openssl x509 -in /tmp/spyps-tls.pem -noout -checkend 0
-            curl --silent --show-error --output /dev/null --write-out "HTTP %{http_code}\n" --max-time 25 "https://$host/"
+            curl --fail --silent --show-error --output /dev/null --write-out "HTTP %{http_code}\n" --max-time 25 "https://$host/"
           done
