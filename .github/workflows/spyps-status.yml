@@ -1,0 +1,43 @@
+name: Check SPYPS service
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  status:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check the restricted SSH command
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST || '178.105.117.52' }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER || 'root' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${DEPLOY_SSH_KEY:?Missing DEPLOY_SSH_KEY}"
+          umask 077
+          directory=$(mktemp -d)
+          trap 'rm -rf -- "$directory"' EXIT
+          printf '%s\n' "$DEPLOY_SSH_KEY" | tr -d '\r' > "$directory/key"
+          unset DEPLOY_SSH_KEY
+          printf '%s\n' 'spyps-production ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHonapZ/KGjqUlFDvptwccoiDd4hun55rHgIozeRn3jG' > "$directory/known_hosts"
+          reply=$(ssh -F /dev/null -T -o BatchMode=yes -o ConnectTimeout=15 \
+            -o IdentitiesOnly=yes -o ClearAllForwardings=yes -o ForwardAgent=no \
+            -o StrictHostKeyChecking=yes -o HostKeyAlias=spyps-production \
+            -o HostKeyAlgorithms=ssh-ed25519 -o UserKnownHostsFile="$directory/known_hosts" \
+            -o GlobalKnownHostsFile=/dev/null -i "$directory/key" -l "$DEPLOY_USER" \
+            -- "$DEPLOY_HOST" spyps-status)
+          test "$reply" = SPYPS_OK
+          echo "SPYPS service check passed."
+      - name: Verify public HTTPS
+        run: |
+          set -eu
+          for host in spyps.com www.spyps.com; do
+            curl --fail --silent --show-error --location --proto '=https' --max-time 25 \
+              --output /dev/null --write-out "$host HTTP %{http_code}\n" "https://$host/"
+          done
