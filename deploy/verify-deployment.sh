@@ -19,6 +19,14 @@ check() {
 
 echo "==> Verifikation auf ${BASE}"
 
+echo "==> SSL-Zertifikat"
+if curl -fsSL "${BASE}/api/health" >/dev/null 2>&1; then
+  echo "OK  SSL gültig (${BASE})"
+else
+  echo "FAIL SSL ungültig oder abgelaufen (${BASE})"
+  exit 1
+fi
+
 check "${BASE}/en" "Local inspections"
 check "${BASE}/de/login" "Einloggen"
 check "${BASE}/zh" "真人本地查验"
